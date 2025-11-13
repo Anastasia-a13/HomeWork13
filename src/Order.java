@@ -40,6 +40,27 @@ public class Order {
             return false;
         }
         Order order = (Order) o;
-        return Objects.equals(customer, order.customer) && Arrays.equals(basket, order.basket);
+        if (!Objects.equals(this.customer, order.customer)) {
+            return false;
+        }
+        Product[] thisBasket = this.basket;
+        Product[] otherBasket = order.basket;
+        if (thisBasket == null && otherBasket == null) {
+            return true;
+        }
+        if (thisBasket == null || otherBasket == null) {
+            return false;
+        }
+        if (thisBasket.length != otherBasket.length) {
+            return false;
+        }
+        for (int i = 0; i < thisBasket.length; i++) {
+            Product thisProduct = thisBasket[i];
+            Product otherProduct = otherBasket[i];
+            if (!Objects.equals(thisProduct, otherProduct)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
